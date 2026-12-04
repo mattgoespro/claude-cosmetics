@@ -1,0 +1,1 @@
+{ "name": "kit-counter", "version": "0.1.0", "description": "claude-cosmetics' example: a counter pane with drawn buttons on desktop and engine Buttons elsewhere", "types": "./types/index.d.ts" }
