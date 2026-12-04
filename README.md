@@ -4,36 +4,50 @@
 [![npm](https://img.shields.io/npm/v/claude-cosmetics?label=npm)](https://www.npmjs.com/package/claude-cosmetics)
 [![downloads](https://img.shields.io/npm/dm/claude-cosmetics?label=downloads)](https://www.npmjs.com/package/claude-cosmetics)
 
-A UI kit for Claude Code plugins. It gives a plugin's panes custom-styled buttons and text in the desktop app, falls back to standard controls in the terminal and other surfaces, and renders previews of your plugin's UI as images.
+Give your Claude Code plugin a custom look. claude-cosmetics adds styled buttons, text and drawings to your plugin's panes in the desktop app, keeps them working in the terminal, and lets you preview your plugin's UI as images before you load it.
 
 ![A checklist pane built with claude-cosmetics, with a progress bar, an input, and rows with checkboxes and delete buttons](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/checklist-desktop.png)
 
-## Components
+## What you can do with it
 
-- **Drawn buttons**: custom-styled buttons with a hover state
-- **Drawings and text**: SVG drawing helpers with real typefaces
-- **Palettes**: colours that follow the light and dark themes
-- **Text fitting**: truncates labels to fit the space available
-- **Surface variants**: draws styled controls on desktop and standard controls everywhere else
-- **Units**: converts pane columns and rows to pixels
-- **Test helpers**: press and inspect drawn controls in plugin tests
-- **Preview**: renders your plugin's UI to PNG in both themes
+- **Style your buttons**: design your own buttons, with a hover state, instead of the desktop app's standard ones
+- **Use your own typefaces and graphics**: draw text, icons, progress bars and other shapes in your choice of font and colour
+- **Match the theme**: use colours that switch with the app's light and dark themes
+- **Fit long text**: shorten labels with an ellipsis so they fit the pane
+- **Work everywhere**: your plugin shows the styled version in the desktop app and standard controls in the terminal, VS Code and on mobile, from the same code
+- **Test it**: click and check your styled controls in your plugin's tests
+- **Preview it**: see your plugin's UI as images, in light and dark, without opening Claude Code
+
+## Requirements
+
+- Claude Code, tested on versions 2.1.326 and 2.1.334 on Windows
+- Node.js 20 or later
 
 ## Installation
 
-Requires Node.js 20 or later.
+From your plugin's folder, run:
 
 ```sh
-npx github:mattgoespro/claude-cosmetics add --all --dir my-plugin/hooks
+npx github:mattgoespro/claude-cosmetics add --all --dir hooks
 ```
 
-This copies the kit's source files into your plugin's `hooks` folder, where your plugin can import them. The files become part of your plugin, so you can edit them freely. To copy only some files, name them instead of passing `--all` (`list` shows the names); any files they depend on are copied too.
+This copies the kit's files into your plugin's `hooks` folder. They become part of your plugin, so it has no extra dependency to install, and you can change the files to suit your design. Run the command again to update them to the latest version. This overwrites the copied files, including any changes you made to them.
 
-To preview your plugin's UI:
+To add only the parts you need, list them instead of `--all`. See what's available with:
 
 ```sh
-npx github:mattgoespro/claude-cosmetics preview my-plugin/preview.tsx
+npx github:mattgoespro/claude-cosmetics list
 ```
+
+## Previewing your UI
+
+```sh
+npx github:mattgoespro/claude-cosmetics preview preview.tsx
+```
+
+This renders each state listed in your `preview.tsx` to a PNG image in a `.preview` folder, so you can check layout and text before loading the plugin. Add `--theme light` for the light theme. PNGs need Chrome or Edge installed; without either, you get HTML files to open in a browser.
+
+To write `preview.tsx`, start from the [example preview file](https://github.com/mattgoespro/claude-cosmetics/blob/main/example/preview.tsx).
 
 ## License
 
