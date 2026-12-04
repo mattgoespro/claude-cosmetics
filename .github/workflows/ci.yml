@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The CLI copies every kit file, with its imports, into a scratch mod.
+      - run: node bin/claude-cosmetics.mjs add --all --dir "$RUNNER_TEMP/mod/hooks"
+      # Renders every docs story through scripts/preview.ts, so a broken kit file or preview fails here.
+      - run: npm run docs
+      - run: npm pack --dry-run

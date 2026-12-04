@@ -2,6 +2,12 @@
   "name": "claude-cosmetics",
   "version": "0.2.0",
   "description": "Drawn, styled UI pieces and a PNG preview for Claude Code plugins (mods). Copy-in source, shadcn style.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mattgoespro/claude-cosmetics.git"
+  },
+  "homepage": "https://github.com/mattgoespro/claude-cosmetics#readme",
+  "bugs": "https://github.com/mattgoespro/claude-cosmetics/issues",
   "type": "module",
   "bin": {
     "claude-cosmetics": "bin/claude-cosmetics.mjs"
