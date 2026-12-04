@@ -3,3 +3,5 @@ node_modules/
 *.png
 !docs/**/*.png
 .claude-plugin/types/
+docs/site/
+docs/.impeccable/hook.cache.json

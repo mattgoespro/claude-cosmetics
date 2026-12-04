@@ -3,11 +3,37 @@
   "version": "0.2.0",
   "description": "Drawn, styled UI pieces and a PNG preview for Claude Code plugins (mods). Copy-in source, shadcn style.",
   "type": "module",
-  "bin": { "claude-cosmetics": "bin/claude-cosmetics.mjs" },
-  "files": ["bin", "kit", "scripts", "example", "skill", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
-  "dependencies": { "tsx": "^4.23.15" },
-  "keywords": ["claude", "claude-code", "claude-code-plugin", "mod", "svg", "ui-kit", "shadcn"],
+  "bin": {
+    "claude-cosmetics": "bin/claude-cosmetics.mjs"
+  },
+  "files": [
+    "bin",
+    "kit",
+    "scripts",
+    "example",
+    "skill",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "docs": "tsx --tsconfig docs/tsconfig.json docs/build.ts",
+    "docs:serve": "python -m http.server 4178 --directory docs/site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "tsx": "^4.23.15"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "mod",
+    "svg",
+    "ui-kit",
+    "shadcn"
+  ],
   "author": "Matt Young",
   "license": "MIT"
 }

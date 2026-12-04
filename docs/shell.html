@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-cosmetics docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE  component docs in the shadcn manner: quiet neutrals, the components carry the colour
+   IDEA   a reference shelf of Claude Code panes; every preview is a pane, framed as the app frames it
+   PICTURE the live pane in each preview card, rendered by the kit's own preview script
+   COLOUR neutral greys, near-black ink, one blue for links and focus
+   TYPE   Geist and Geist Mono; LAYOUT sidebar, content column, on-this-page rail */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0a0a);--fg:light-dark(#0a0a0a,#fafafa);
+  --muted:light-dark(#f5f5f5,#171717);--muted-fg:light-dark(#737373,#a1a1a1);
+  --border:light-dark(#e5e5e5,#262626);--card:light-dark(#ffffff,#0f0f0f);
+  --accent:light-dark(#f4f4f5,#1f1f1f);--ring:light-dark(#a3a3a3,#525252);--link:light-dark(#0b62c4,#6aa8ff);
+  --code:light-dark(#fafafa,#121212);
+  --hk:light-dark(#d73a49,#ff7b72);--hs:light-dark(#032f62,#a5d6ff);--hc:light-dark(#6a737d,#8b949e);
+  --hn:light-dark(#005cc5,#79c0ff);--hf:light-dark(#6f42c1,#d2a8ff);--ht:light-dark(#22863a,#7ee787)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 Geist,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+code,pre,kbd{font-family:'Geist Mono',ui-monospace,Consolas,monospace}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+header{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:16px;padding:0 max(2vw,16px);border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;text-decoration:none;font-size:15px}
+.brand svg{width:22px;height:22px}
+.top-links{display:flex;gap:18px;font-size:14px;color:var(--muted-fg)}
+.top-links a{text-decoration:none}.top-links a:hover{color:var(--fg)}
+.spacer{flex:1}
+.search{display:flex;align-items:center;gap:10px;width:min(260px,40vw);height:36px;padding:0 6px 0 12px;border:1px solid var(--border);border-radius:8px;background:var(--muted);color:var(--muted-fg);font-size:14px;text-align:left}
+.search span{flex:1;white-space:nowrap;overflow:hidden}
+kbd{font-size:11px;padding:2px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg)}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:none}
+.icon-btn:hover{background:var(--accent)}
+.icon-btn svg{width:18px;height:18px}
+#menu{display:none}
+
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr) 220px;max-width:1440px;margin:0 auto}
+aside.side{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;padding:24px 12px 40px 20px;border-right:1px solid var(--border)}
+.nav-group{margin-bottom:22px}
+.nav-group h4{margin:0 0 6px;padding:0 10px;font-size:12px;font-weight:500;color:var(--muted-fg)}
+.nav-group a{display:block;padding:6px 10px;border-radius:7px;font-size:14px;text-decoration:none;color:var(--fg)}
+.nav-group a:hover{background:var(--accent)}
+.nav-group a[aria-current]{background:var(--accent);font-weight:500}
+
+main{padding:28px clamp(16px,4vw,56px) 80px;max-width:860px;width:100%;justify-self:center}
+.crumbs{font-size:14px;color:var(--muted-fg);margin-bottom:14px}.crumbs span{margin:0 4px}.crumbs b{color:var(--fg);font-weight:500}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+.lead{font-size:17px;color:var(--muted-fg);margin:0 0 28px;max-width:66ch}
+h2{font-size:22px;letter-spacing:-.01em;font-weight:600;margin:48px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;font-weight:600;margin:32px 0 10px}
+p{margin:0 0 14px;max-width:70ch}
+:not(pre)>code{font-size:13px;padding:2px 5px;border-radius:5px;background:var(--muted);overflow-wrap:anywhere}
+main a:not(.card):not(.pager a){color:var(--link);text-underline-offset:3px}
+strong{font-weight:600}
+
+/* Component preview: tabs above a card */
+.cp{margin:18px 0 8px}
+.tabs{display:inline-flex;gap:2px;padding:3px;margin-bottom:10px;border-radius:9px;background:var(--muted)}
+.tabs button{border:0;background:none;padding:5px 12px;border-radius:7px;font-size:14px;font-weight:500;color:var(--muted-fg)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:300px;padding:40px 20px;border:1px solid var(--border);border-radius:12px;background:var(--card);
+  background-image:radial-gradient(color-mix(in srgb,var(--fg) 9%,transparent) 1px,transparent 1px);background-size:16px 16px;overflow-x:auto}
+.pane{max-width:100%;border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px -8px rgba(0,0,0,.18);background:var(--bg)}
+.pane-bar{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-bottom:1px solid var(--border);font-size:12.5px;background:var(--muted)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--border)}
+.pane-title{font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-family:'Geist Mono',monospace;font-size:11px;padding:1px 7px;border:1px solid var(--border);border-radius:20px;color:var(--muted-fg);white-space:nowrap;background:var(--bg)}
+.pane iframe{display:block;border:0;max-width:none}
+.stage-note{font-size:13px;color:var(--muted-fg);margin:0;text-align:center}
+
+/* Code blocks */
+figure.code{position:relative;margin:12px 0 18px;border:1px solid var(--border);border-radius:12px;background:var(--code);overflow:hidden}
+figure.code figcaption{display:flex;align-items:center;height:40px;padding:0 14px;border-bottom:1px solid var(--border);font:500 13px 'Geist Mono',monospace;color:var(--muted-fg)}
+figure.code pre{margin:0;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.7;tab-size:2}
+figure.code.long:not(.open) pre{max-height:360px;overflow-y:hidden}
+figure.code.long:not(.open)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(transparent,var(--code));pointer-events:none}
+.copy{position:absolute;top:6px;right:8px;z-index:2;height:28px;padding:0 10px;font-size:12px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--muted-fg)}
+figure.code:not(:has(figcaption)) .copy{top:10px}
+.copy:hover{color:var(--fg)}
+.expand{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;height:32px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);font-size:13px;font-weight:500}
+figure.code.open .expand{position:static;transform:none;display:block;margin:0 auto 14px}
+.k{color:var(--hk)}.s{color:var(--hs)}.c{color:var(--hc);font-style:italic}.n{color:var(--hn)}.f{color:var(--hf)}.t{color:var(--ht)}
+
+/* Tables, steps, cards, lists */
+.scroll{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--muted-fg);background:var(--muted)}
+th,td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child code{white-space:nowrap}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--border);vertical-align:-2px;margin-right:7px}
+ol.steps{list-style:none;counter-reset:step;margin:8px 0 0;padding:0 0 0 30px;border-left:1px solid var(--border);margin-left:14px}
+ol.steps>li{position:relative;counter-increment:step;padding-bottom:22px}
+ol.steps>li::before{content:counter(step);position:absolute;left:-45px;top:-2px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--muted);border:4px solid var(--bg);font:500 13px 'Geist Mono',monospace}
+ol.steps h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--border);border-radius:12px;text-decoration:none;transition:background .15s}
+.card:hover{background:var(--accent)}
+.card span{font-size:14px;color:var(--muted-fg)}
+.rules li,.layers li{margin-bottom:12px;max-width:72ch}
+.files{columns:2}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px}
+.pager a{display:flex;flex-direction:column;padding:12px 16px;border:1px solid var(--border);border-radius:10px;text-decoration:none;font-weight:500;font-size:14px}
+.pager a:hover{background:var(--accent)}.pager .next{text-align:right;margin-left:auto}
+.pager small{color:var(--muted-fg);font-weight:400;font-size:12px}
+
+aside.toc{position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;padding:30px 16px;font-size:13px}
+aside.toc h4{margin:0 0 10px;font-size:13px;font-weight:500}
+aside.toc a{display:block;padding:4px 0;color:var(--muted-fg);text-decoration:none}
+aside.toc a.sub{padding-left:12px}
+aside.toc a:hover,aside.toc a.on{color:var(--fg)}
+
+/* Search dialog */
+dialog{width:min(560px,calc(100vw - 32px));padding:0;border:1px solid var(--border);border-radius:14px;background:var(--bg);color:var(--fg);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.4);backdrop-filter:blur(2px)}
+dialog input{width:100%;height:50px;padding:0 16px;border:0;border-bottom:1px solid var(--border);background:none;color:var(--fg);font:16px Geist,system-ui,sans-serif;outline:none}
+#results{max-height:340px;overflow-y:auto;padding:6px}
+#results a{display:flex;justify-content:space-between;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:14px}
+#results a small{color:var(--muted-fg)}
+#results a[aria-selected=true]{background:var(--accent)}
+
+@media(max-width:1180px){.layout{grid-template-columns:230px minmax(0,1fr)}aside.toc{display:none}}
+@media(max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside.side{display:none;position:fixed;inset:56px 0 0 0;z-index:15;height:auto;background:var(--bg);border:0}
+  body.nav-open aside.side{display:block}
+  #menu{display:grid}.top-links{display:none}
+  .stage{padding:24px 10px}
+}
+@media(max-width:600px){.search span,.search kbd{display:none}.search{width:36px;padding:0;justify-content:center}h1{font-size:28px}.files{columns:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="icon-btn" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#introduction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16"/><path d="M6.5 9.5l1.5 1.5 2.5-3" stroke-linecap="round"/></svg>claude-cosmetics</a>
+  <nav class="top-links"><a href="#installation">Docs</a><a href="#drawn-button">Components</a><a href="#counter">Blocks</a></nav>
+  <span class="spacer"></span>
+  <button class="search" id="search-open"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation…</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+  <aside class="side"><!--NAV--></aside>
+  <main><!--PAGES--></main>
+  <aside class="toc"><h4>On This Page</h4><div id="toc"></div></aside>
+</div>
+<dialog id="search"><input id="q" placeholder="Search pages…" aria-label="Search pages" autocomplete="off"><div id="results"></div></dialog>
+<script>
+{
+  const PAGES = /*PAGES_JSON*/
+  const root = document.documentElement
+  const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
+  const saved = store.get('kit-theme')
+  if (saved) root.dataset.theme = saved
+  const dark = matchMedia('(prefers-color-scheme: dark)')
+  const theme = () => root.dataset.theme || (dark.matches ? 'dark' : 'light')
+
+  // Each pane preview loads the frame rendered for the current theme.
+  function loadFrames(scope) {
+    for (const f of scope.querySelectorAll('iframe[data-frame]')) {
+      const src = `frames/${theme()}/${f.dataset.frame}.html`
+      if (f.getAttribute('src') !== src) f.setAttribute('src', src)
+      f.style.colorScheme = theme()
+    }
+  }
+  function applyTheme() { loadFrames(document.querySelector('.page:not([hidden])') || document) }
+  document.getElementById('theme').addEventListener('click', () => {
+    root.dataset.theme = theme() === 'dark' ? 'light' : 'dark'
+    store.set('kit-theme', root.dataset.theme)
+    applyTheme()
+  })
+  dark.addEventListener('change', applyTheme)
+  new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+
+  // Routing on #page-id; #page-id-section scrolls to a heading within it.
+  const tocEl = document.getElementById('toc')
+  function show() {
+    const hash = location.hash.slice(1)
+    const page = PAGES.find(p => hash === p.id) || PAGES.find(p => hash.startsWith(p.id + '-')) || PAGES[0]
+    for (const a of document.querySelectorAll('.page')) a.hidden = a.dataset.page !== page.id
+    for (const a of document.querySelectorAll('[data-nav]')) a.toggleAttribute('aria-current', a.dataset.nav === page.id)
+    const el = document.getElementById('page-' + page.id)
+    loadFrames(el)
+    document.title = `${page.title} · claude-cosmetics`
+    tocEl.innerHTML = ''
+    for (const h of el.querySelectorAll('h2,h3')) {
+      if (!h.id.startsWith(page.id + '-')) h.id = page.id + '-' + h.id
+      const a = document.createElement('a')
+      a.href = '#' + h.id
+      a.textContent = h.textContent
+      if (h.tagName === 'H3') a.className = 'sub'
+      tocEl.append(a)
+    }
+    document.body.classList.remove('nav-open')
+    const target = hash !== page.id && document.getElementById(hash)
+    requestAnimationFrame(() => (target ? target.scrollIntoView() : window.scrollTo(0, 0)))
+  }
+  history.scrollRestoration = 'manual'
+  addEventListener('hashchange', show)
+  show()
+
+  // Highlight the section in view.
+  const spy = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) for (const a of tocEl.children) a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)
+  }, { rootMargin: '-70px 0px -70% 0px' })
+  for (const h of document.querySelectorAll('.page h2,.page h3')) spy.observe(h)
+
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('[data-tab]')
+    if (tab) {
+      const box = tab.closest('[data-tabs]')
+      for (const b of box.querySelectorAll(':scope>.tabs [data-tab]')) b.setAttribute('aria-selected', String(b === tab))
+      for (const p of box.querySelectorAll(':scope>[data-panel]')) p.hidden = p.dataset.panel !== tab.dataset.tab
+      return
+    }
+    const copy = e.target.closest('.copy')
+    if (copy) {
+      navigator.clipboard.writeText(copy.parentElement.querySelector('pre').innerText)
+        .then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy' }, 1500) })
+        .catch(() => { copy.textContent = 'Select and copy' })
+      return
+    }
+    const expand = e.target.closest('.expand')
+    if (expand) {
+      const fig = expand.parentElement
+      fig.classList.toggle('open')
+      expand.textContent = fig.classList.contains('open') ? 'Collapse' : 'Expand'
+    }
+  })
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'))
+
+  // Search: a command palette over page titles.
+  const dlg = document.getElementById('search'), q = document.getElementById('q'), results = document.getElementById('results')
+  let sel = 0
+  function list() {
+    const term = q.value.trim().toLowerCase()
+    const hits = PAGES.filter(p => (p.title + ' ' + p.group).toLowerCase().includes(term))
+    sel = Math.min(sel, Math.max(0, hits.length - 1))
+    results.innerHTML = hits.length ? '' : '<p style="padding:12px;color:var(--muted-fg);margin:0">No pages found.</p>'
+    hits.forEach((p, i) => {
+      const a = document.createElement('a')
+      a.href = '#' + p.id
+      a.setAttribute('aria-selected', String(i === sel))
+      a.append(p.title)
+      const s = document.createElement('small'); s.textContent = p.group; a.append(s)
+      a.addEventListener('click', () => dlg.close())
+      results.append(a)
+    })
+  }
+  function openSearch() { q.value = ''; sel = 0; list(); dlg.showModal(); q.focus() }
+  document.getElementById('search-open').addEventListener('click', openSearch)
+  q.addEventListener('input', () => { sel = 0; list() })
+  q.addEventListener('keydown', e => {
+    const n = results.querySelectorAll('a').length
+    if (e.key === 'ArrowDown') { sel = (sel + 1) % Math.max(n, 1); list(); e.preventDefault() }
+    if (e.key === 'ArrowUp') { sel = (sel - 1 + n) % Math.max(n, 1); list(); e.preventDefault() }
+    if (e.key === 'Enter') { const a = results.querySelectorAll('a')[sel]; if (a) { location.hash = a.getAttribute('href'); dlg.close() } }
+  })
+  addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch() } })
+}
+</script>
+</body>
+</html>

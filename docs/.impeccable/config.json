@@ -1,0 +1,167 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-03T15:08:34.163Z",
+        "reason": "Claude: the user asked to follow shadcn's component showcase design, and shadcn's docs are set in Geist"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/light/palette-dark.html"
+        ],
+        "createdAt": "2026-12-03T15:08:34.239Z",
+        "reason": "Claude: generated preview frame showing mod-ui-kit's own palette output as shipped; the docs must show the kit's colours unaltered"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/light/block-checklist.html"
+        ],
+        "createdAt": "2026-12-03T15:08:34.341Z",
+        "reason": "Claude: generated preview frame showing mod-ui-kit's own palette output as shipped; the docs must show the kit's colours unaltered"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/svg-demo.html"
+        ],
+        "createdAt": "2026-12-03T15:08:34.438Z",
+        "reason": "Claude: generated preview frame showing mod-ui-kit's own palette output as shipped; the docs must show the kit's colours unaltered"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/svg-fonts.html"
+        ],
+        "createdAt": "2026-12-03T15:08:34.519Z",
+        "reason": "Claude: generated preview frame showing mod-ui-kit's own palette output as shipped; the docs must show the kit's colours unaltered"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/svg-ink.html"
+        ],
+        "createdAt": "2026-12-03T15:33:12.898Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/units-narrow.html"
+        ],
+        "createdAt": "2026-12-03T15:33:12.983Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/units-wide.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.066Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/variant-desktop.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.155Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/button-tones.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.240Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/fit-mono.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.326Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/fit-segoe.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.408Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/palette-app.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.489Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/palette-dark.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.584Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/block-checklist.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.692Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/block-counter.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.782Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/button-checkbox.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.862Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "site/frames/dark/button-demo.html"
+        ],
+        "createdAt": "2026-12-03T15:33:13.942Z",
+        "reason": "Claude: false positive; the checker reads light-theme colours from an '@media not all' block that never applies in the dark frame. In use, --dim #9d9d9d on #1f1f1f is about 6.3:1"
+      }
+    ]
+  }
+}
