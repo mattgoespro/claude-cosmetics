@@ -14,40 +14,40 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/checklist-desktop.png" width="375" alt="A checklist pane styled with claude-cosmetics">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/checklist-desktop.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/checklist-desktop-light.png" width="375" alt="A checklist pane styled with claude-cosmetics"></picture>
 </p>
 
 ### Buttons
 
 Buttons in your own style, with a hover state, in place of the desktop app's standard buttons.
 
-![Primary, outline, ghost and delete buttons](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-tones.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-tones.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-tones-light.png" alt="Primary, outline, ghost and delete buttons"></picture>
 
 ### Icon buttons and checkboxes
 
 Small controls for toolbars and lists.
 
-![Icon buttons](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-icon.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-icon.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-icon-light.png" alt="Icon buttons"></picture>
 
-![Checkbox rows](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-checkbox.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-checkbox.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/button-checkbox-light.png" alt="Checkbox rows"></picture>
 
 ### Text and fonts
 
 Headings, labels and code in the typeface, size and weight you pick.
 
-![Text in several fonts and weights](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/svg-fonts.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/svg-fonts.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/svg-fonts-light.png" alt="Text in several fonts and weights"></picture>
 
 ### Theme colours
 
 Colours that switch with Claude Code's light and dark themes.
 
-![Colour swatches](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/palette-app.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/palette-app.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/palette-app-light.png" alt="Colour swatches"></picture>
 
 ### Text that fits
 
 Long labels are shortened with an ellipsis so they fit the pane.
 
-![Labels shortened to fit](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/fit-segoe.png)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/fit-segoe.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/fit-segoe-light.png" alt="Labels shortened to fit"></picture>
 
 ### Every surface
 
@@ -55,7 +55,7 @@ The same plugin draws styled controls in the desktop app and standard ones in th
 
 | Desktop app | Terminal |
 | --- | --- |
-| ![Counter with styled buttons](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/variant-desktop.png) | ![Counter with plain buttons](https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/variant-terminal.png) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/variant-desktop.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/variant-desktop-light.png" alt="Counter with styled buttons"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/variant-terminal.png"><img src="https://raw.githubusercontent.com/mattgoespro/claude-cosmetics/main/docs/images/variant-terminal-light.png" alt="Counter with plain buttons"></picture> |
 
 ## Installation
 
