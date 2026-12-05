@@ -1,7 +1,7 @@
-<h1 align="center">claude-cosmetics</h1>
+<h1 align="center">Claude Cosmetics</h1>
 
 <p align="center">
-  Custom-styled UI for Claude Code plugins<br><br>
+  Editable UI components you install into your Claude Code plugin<br>to build your own buttons, text and colours in Claude's interface.<br><br>
   <a href="https://github.com/mattgoespro/claude-cosmetics/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mattgoespro/claude-cosmetics/ci.yml?branch=main&label=build" alt="build"></a>
   <a href="https://www.npmjs.com/package/claude-cosmetics"><img src="https://img.shields.io/npm/v/claude-cosmetics?label=npm" alt="npm"></a>
   <a href="https://www.npmjs.com/package/claude-cosmetics"><img src="https://img.shields.io/npm/dm/claude-cosmetics?label=downloads" alt="downloads"></a>
