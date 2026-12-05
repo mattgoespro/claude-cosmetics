@@ -1,7 +1,7 @@
 {
   "name": "claude-cosmetics",
   "version": "0.2.0",
-  "description": "Drawn, styled UI pieces and a PNG preview for Claude Code plugins (mods). Copy-in source, shadcn style.",
+  "description": "Pull editable prebuilt UI components directly into your Claude Code plugins.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mattgoespro/claude-cosmetics.git"
