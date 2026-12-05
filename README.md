@@ -65,7 +65,7 @@
 Requires Node.js 20 or later. From your plugin's folder, run:
 
 ```sh
-npx github:mattgoespro/claude-cosmetics add --all --dir hooks
+npx claude-cosmetics add --all --dir hooks
 ```
 
 This copies the kit into your plugin's `hooks` folder, where your plugin imports it. The files are yours to edit. Running the command again updates them and overwrites your edits.
@@ -73,7 +73,7 @@ This copies the kit into your plugin's `hooks` folder, where your plugin imports
 ## Previewing your UI
 
 ```sh
-npx github:mattgoespro/claude-cosmetics preview preview.tsx
+npx claude-cosmetics preview preview.tsx
 ```
 
 Renders each state in your `preview.tsx` to a PNG, so you can check your UI before loading the plugin. Add `--theme light` for the light theme. Needs Chrome or Edge. To write `preview.tsx`, start from the [example preview file](https://github.com/mattgoespro/claude-cosmetics/blob/main/example/preview.tsx).
