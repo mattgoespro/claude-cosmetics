@@ -311,6 +311,8 @@ function browserPath(): string | undefined {
   const candidates = [
     named,
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
     'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -318,25 +320,35 @@ function browserPath(): string | undefined {
     '/usr/bin/google-chrome',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
+    '/usr/bin/microsoft-edge',
+    '/snap/bin/chromium',
   ]
-  return candidates.find(path => path !== undefined && existsSync(path))
+  return candidates.find((path): path is string => typeof path === 'string' && path !== '' && existsSync(path))
 }
+
+/** A mistake in how the command was called: reported as one line, without a stack. */
+class UsageError extends Error {}
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2)
   const entryArg = args.find(arg => !arg.startsWith('--') && args[args.indexOf(arg) - 1] !== '--out' && args[args.indexOf(arg) - 1] !== '--theme')
   if (entryArg === undefined) {
-    throw new Error('usage: preview.ts <preview.tsx> [--out <dir>] [--theme dark|light]')
+    throw new UsageError('name a preview file: claude-cosmetics preview <preview.tsx> [--out <dir>] [--theme dark|light]')
   }
   const entry = resolve(entryArg)
   const outAt = args.indexOf('--out')
   const out = resolve(outAt >= 0 ? (args[outAt + 1] ?? '.') : join(dirname(entry), '.preview'))
-  const theme = args[args.indexOf('--theme') + 1] === 'light' ? 'light' : 'dark'
+  const themeAt = args.indexOf('--theme')
+  const themeArg = themeAt >= 0 ? args[themeAt + 1] : 'dark'
+  if (themeArg !== 'dark' && themeArg !== 'light') {
+    throw new UsageError(`--theme takes dark or light, not ${themeArg ?? 'nothing'}`)
+  }
+  const theme = themeArg
   mkdirSync(out, { recursive: true })
 
   const loaded = (await import(pathToFileURL(entry).href)) as { previews?: readonly Preview[]; hooksDir?: string }
   if (loaded.previews === undefined || loaded.previews.length === 0) {
-    throw new Error(`${entryArg} exports no previews`)
+    throw new UsageError(`${entryArg} exports no previews`)
   }
   const hooksDir = resolve(dirname(entry), loaded.hooksDir ?? '.')
   const browser = browserPath()
@@ -387,6 +399,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error(error)
+  console.error(error instanceof UsageError ? `claude-cosmetics preview: ${error.message}` : error)
   process.exit(1)
 })

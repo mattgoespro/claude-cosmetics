@@ -18,6 +18,7 @@ const usage = `claude-cosmetics: drawn UI pieces and a PNG preview for Claude Co
   claude-cosmetics add <file...> [--dir <mod>/hooks]   copy kit files, and the kit files they import, into a mod
   claude-cosmetics add --all [--dir <mod>/hooks]       copy every kit file
   claude-cosmetics list                                show the kit files
+  claude-cosmetics --version                           show the installed version
   claude-cosmetics preview <mod>/preview.tsx [--out <dir>] [--theme dark|light]
                                                        render the mod's preview states to PNG
 
@@ -37,7 +38,9 @@ function importsOf(file) {
 
 function add(args) {
   const dirAt = args.indexOf('--dir')
-  const dir = resolve(dirAt === -1 ? 'hooks' : args[dirAt + 1])
+  const dirArg = dirAt === -1 ? 'hooks' : args[dirAt + 1]
+  if (dirArg === undefined || dirArg.startsWith('--')) throw new Error('--dir needs a folder, e.g. --dir hooks')
+  const dir = resolve(dirArg)
   const asked = args.includes('--all') ? kitFiles : args.filter((arg, i) => !arg.startsWith('--') && i !== dirAt + 1).map(fileOf)
   if (asked.length === 0) throw new Error('name at least one kit file, or --all')
   const wanted = new Set()
@@ -71,6 +74,7 @@ try {
   if (command === 'add') add(rest)
   else if (command === 'list') kitFiles.forEach(file => console.log(file))
   else if (command === 'preview') preview(rest)
+  else if (command === '--version' || command === '-v') console.log(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version)
   else {
     console.log(usage)
     if (command !== undefined && command !== '--help' && command !== '-h') process.exitCode = 1
